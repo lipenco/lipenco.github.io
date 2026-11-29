@@ -1,0 +1,11 @@
+// Edit this file to update the catalogue. Images are relative paths.
+window.STUDIO = {
+  email: "", // Add your real studio email before publication.
+  heroImage: "assets/work-01.svg",
+  artworks: [
+    {id:"work-01",title:"Untitled I",year:"2026",medium:"Oil on board and plexiglass",dimensions:"100 × 100 cm",image:"assets/work-01.svg",details:[],description:"Replace this text with a description of your painting.",selected:true,available:true,placeholder:true},
+    {id:"work-02",title:"Untitled II",year:"2026",medium:"Oil on board and plexiglass",dimensions:"70 × 100 cm",image:"assets/work-02.svg",details:[],description:"Add a note about the work or its series.",selected:true,available:true,placeholder:true},
+    {id:"work-03",title:"Untitled III",year:"2026",medium:"Oil on board and plexiglass",dimensions:"50 × 70 cm",image:"assets/work-03.svg",details:[],description:"Add a note about the work or its series.",selected:true,available:false,placeholder:true},
+    {id:"work-04",title:"Untitled IV",year:"2026",medium:"Oil on board and plexiglass",dimensions:"120 × 95 cm",image:"assets/work-04.svg",details:[],description:"Add a note about the work or its series.",selected:true,available:true,placeholder:true}
+  ]
+};
