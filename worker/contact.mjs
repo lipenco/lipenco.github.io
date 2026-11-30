@@ -1,3 +1,26 @@
+import { visit } from "./visit.mjs";
+
+export { VisitBudget } from "./visit.mjs";
+
+async function sendEmail(env, email) {
+  try {
+    const sent = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${env.RESEND_API_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ from: env.CONTACT_FROM, to: [env.CONTACT_TO], ...email }),
+      signal: AbortSignal.timeout(10000),
+    });
+    if (sent.ok) return true;
+    console.error("Resend rejected an email", sent.status);
+  } catch {
+    console.error("Resend request failed");
+  }
+  return false;
+}
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin");
@@ -14,7 +37,9 @@ export default {
       Vary: "Origin",
     };
     const reply = (body, status) => Response.json(body, { status, headers });
-    if (new URL(request.url).pathname !== "/contact") {
+    const path = new URL(request.url).pathname;
+    const isVisit = path === "/visit";
+    if (!isVisit && path !== "/contact") {
       return reply({ error: "Unknown endpoint." }, 404);
     }
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
@@ -23,7 +48,8 @@ export default {
       return reply({ error: "Expected JSON." }, 415);
     }
 
-    const { success } = await env.CONTACT_LIMIT.limit({
+    const limiter = isVisit ? env.VISIT_LIMIT : env.CONTACT_LIMIT;
+    const { success } = await limiter.limit({
       key: request.headers.get("CF-Connecting-IP") || "unknown",
     });
     if (!success) return reply({ error: "Too many requests. Try again in a minute." }, 429);
@@ -49,6 +75,8 @@ export default {
       return reply({ error: "Invalid request." }, 400);
     }
 
+    if (isVisit) return visit(request, env, data, reply, sendEmail);
+
     const name = typeof data?.name === "string" ? data.name.trim() : "";
     const email = typeof data?.email === "string" ? data.email.trim() : "";
     const message = typeof data?.message === "string" ? data.message.trim() : "";
@@ -58,27 +86,12 @@ export default {
       return reply({ error: "Check your name, email address, and message." }, 400);
     }
 
-    try {
-      const sent = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${env.RESEND_API_KEY}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          from: env.CONTACT_FROM,
-          to: [env.CONTACT_TO],
-          reply_to: email,
-          subject: "Artwork / studio inquiry",
-          text: `${message}\n\n${name}\n${email}`,
-        }),
-        signal: AbortSignal.timeout(10000),
-      });
-      if (sent.ok) return reply({ ok: true }, 200);
-      console.error("Resend rejected the inquiry", sent.status);
-    } catch {
-      console.error("Resend request failed");
-    }
+    const sent = await sendEmail(env, {
+      reply_to: email,
+      subject: "Artwork / studio inquiry",
+      text: `${message}\n\n${name}\n${email}`,
+    });
+    if (sent) return reply({ ok: true }, 200);
     return reply({ error: "The studio could not receive your inquiry. Please try again." }, 502);
   },
 };

@@ -2,6 +2,7 @@
 window.STUDIO = {
   email: "lipenco.studio@gmail.com",
   contactEndpoint: "https://lipenco-contact.lipenco.workers.dev/contact",
+  visitEndpoint: "https://lipenco-contact.lipenco.workers.dev/visit",
   heroImage: "assets/gallery-visit-close.webp",
   artworks: [
     {id:"painting-01",title:"Untitled I",year:"",medium:"",dimensions:"",image:"assets/painting-01.webp",details:[],description:"",selected:true,available:true,placeholder:false},
