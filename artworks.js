@@ -8,6 +8,10 @@ window.STUDIO = {
     {id:"painting-01",title:"Untitled I",year:"",medium:"",dimensions:"",image:"assets/painting-01.webp",details:[],description:"",selected:true,available:true,placeholder:false},
     {id:"painting-02",title:"Untitled II",year:"",medium:"",dimensions:"",image:"assets/painting-02.webp",details:[],description:"",selected:true,available:true,placeholder:false},
     {id:"painting-03",title:"Untitled III",year:"",medium:"",dimensions:"",image:"assets/painting-03.webp",details:[],description:"",selected:true,available:true,placeholder:false},
-    {id:"painting-04",title:"Untitled IV",year:"",medium:"",dimensions:"",image:"assets/painting-04.webp",details:[],description:"",selected:true,available:true,placeholder:false},
+    {id:"painting-04",title:"Untitled IV",year:"",medium:"",dimensions:"",image:"assets/painting-04.webp",details:[
+      {src:"assets/painting-04-4892.webp",alt:"Untitled IV detail with orange, gold, red and cream textures"},
+      {src:"assets/painting-04-4895.webp",alt:"Untitled IV detail with vermilion and teal fields and silvery marks"},
+      {src:"assets/painting-04-4894.webp",alt:"Untitled IV detail with soft coral pink and dark teal"}
+    ],description:"",selected:true,available:true,placeholder:false},
   ]
 };
