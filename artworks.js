@@ -1,6 +1,6 @@
 // Edit this file to update the catalogue. Images are relative paths.
 window.STUDIO = {
-  email: "", // Add your real studio email before publication.
+  email: "lipenco.studio@gmail.com",
   heroImage: "assets/work-01.svg",
   artworks: [
     {id:"work-01",title:"Untitled I",year:"2026",medium:"Oil on board and plexiglass",dimensions:"100 × 100 cm",image:"assets/work-01.svg",details:[],description:"Replace this text with a description of your painting.",selected:true,available:true,placeholder:true},
