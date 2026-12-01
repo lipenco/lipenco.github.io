@@ -10,9 +10,9 @@ window.STUDIO = {
       {src:"assets/painting-05-detail.webp",alt:"Untitled V detail with coral, rust and deep teal paint crossed by fine white streaks"}
     ],description:"",selected:true,available:true,placeholder:false},
     {id:"painting-04",title:"Untitled IV",year:"",medium:"Oil on board and plexiglass",dimensions:"50 × 70 cm (19.7 × 27.6 in)",image:"assets/painting-04.webp",details:[
-      {src:"assets/painting-04-4892.webp",alt:"Untitled IV detail with orange, gold, red and cream textures"},
-      {src:"assets/painting-04-4895.webp",alt:"Untitled IV detail with vermilion and teal fields and silvery marks"},
-      {src:"assets/painting-04-4894.webp",alt:"Untitled IV detail with soft coral pink and dark teal"}
+      {src:"assets/painting-04-4892.webp",zoomSrc:"assets/painting-04-4892-zoom.webp",alt:"Untitled IV detail with orange, gold, red and cream textures"},
+      {src:"assets/painting-04-4895.webp",zoomSrc:"assets/painting-04-4895-zoom.webp",alt:"Untitled IV detail with vermilion and teal fields and silvery marks"},
+      {src:"assets/painting-04-4894.webp",zoomSrc:"assets/painting-04-4894-zoom.webp",alt:"Untitled IV detail with soft coral pink and dark teal"}
     ],description:"",selected:true,available:true,placeholder:false},
     {id:"painting-01",title:"Untitled I",year:"",medium:"Oil on board and plexiglass",dimensions:"50 × 70 cm (19.7 × 27.6 in)",image:"assets/painting-01.webp",details:[],description:"",selected:true,available:true,placeholder:false},
     {id:"painting-02",title:"Untitled II",year:"",medium:"Oil on board and plexiglass",dimensions:"50 × 70 cm (19.7 × 27.6 in)",image:"assets/painting-02.webp",details:[],description:"",selected:true,available:true,placeholder:false},
