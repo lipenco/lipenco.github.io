@@ -6,6 +6,7 @@ window.STUDIO = {
   heroImage: "assets/gallery-visit-close.webp",
   artworks: [
     {id:"painting-05",title:"Untitled V",year:"",medium:"Oil on board and plexiglass",dimensions:"50 × 70 cm (19.7 × 27.6 in)",image:"assets/painting-05.webp",imageAlt:"Untitled V, an abstract painting in pale green and coral with dark teal accents",details:[
+      {src:"assets/painting-05-gallery.webp",alt:"Gallery mockup of a visitor looking at Untitled V in a slim oak frame"},
       {src:"assets/painting-05-detail.webp",alt:"Untitled V detail with coral, rust and deep teal paint crossed by fine white streaks"}
     ],description:"",selected:true,available:true,placeholder:false},
     {id:"painting-04",title:"Untitled IV",year:"",medium:"Oil on board and plexiglass",dimensions:"50 × 70 cm (19.7 × 27.6 in)",image:"assets/painting-04.webp",details:[
