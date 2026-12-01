@@ -12,10 +12,8 @@
 .detail-image-view{position:absolute;inset:0;overflow:hidden;background:#eeece6}
 .detail-image-view.is-zoomed{touch-action:none;cursor:grab}
 .detail-image-view.is-zoomed:active{cursor:grabbing}
-.detail-image-view.has-loupe{cursor:crosshair}
-.photo-loupe,.photo-loupe-point{position:absolute;pointer-events:none;border:2px solid #fff}
-.photo-loupe{aspect-ratio:1;border-radius:50%;background:#eeece6 no-repeat;box-shadow:0 6px 26px #29282450,inset 0 0 0 1px #29282430}
-.photo-loupe-point{width:24px;height:24px;transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 0 1px #29282480}
+.detail-image-view.has-hover-zoom{cursor:crosshair}
+.photo-hover-zoom{position:absolute;pointer-events:none;background:#eeece6 no-repeat}
 .detail-image-view:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 .slide-arrow,.slide-count,.photo-zoom{position:absolute;z-index:1;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:2px}
 .slide-arrow{top:50%;transform:translateY(-50%);width:44px;height:44px;display:grid;place-items:center;font-size:23px}
@@ -37,12 +35,10 @@ function addPhotoZoom(gallery, photo, zoomSource) {
   const view = el('div', null, 'detail-image-view');
   view.setAttribute('role', 'group');
   view.setAttribute('aria-label', 'Artwork photo');
-  const loupe = el('div', null, 'photo-loupe');
-  const marker = el('div', null, 'photo-loupe-point');
-  loupe.hidden = marker.hidden = true;
-  loupe.setAttribute('aria-hidden', 'true');
-  marker.setAttribute('aria-hidden', 'true');
-  view.append(photo, marker, loupe);
+  const preview = el('div', null, 'photo-hover-zoom');
+  preview.hidden = true;
+  preview.setAttribute('aria-hidden', 'true');
+  view.append(photo, preview);
 
   const button = el('button', null, 'photo-zoom');
   button.type = 'button';
@@ -63,27 +59,27 @@ function addPhotoZoom(gallery, photo, zoomSource) {
     return { width: photo.naturalWidth * fit, height: photo.naturalHeight * fit };
   }
 
-  function hideLoupe() {
+  function hideHoverZoom() {
     hover = null;
-    loupe.hidden = marker.hidden = true;
-    view.classList.remove('has-loupe');
+    preview.hidden = true;
+    view.classList.remove('has-hover-zoom');
   }
 
-  function loupeImage() {
+  function hoverImage() {
     if (!zoomSource) return photo;
     if (!zoomImage) {
       const requested = new Image();
       zoomImage = requested;
       requested.onload = () => {
-        if (zoomImage === requested && hover) showLoupe(hover);
+        if (zoomImage === requested && hover) showHoverZoom(hover);
       };
       requested.src = zoomSource;
     }
     return zoomImage.naturalWidth ? zoomImage : photo;
   }
 
-  function showLoupe(point) {
-    if (zoomed || !photo.complete || !photo.naturalWidth) return hideLoupe();
+  function showHoverZoom(point) {
+    if (zoomed || !photo.complete || !photo.naturalWidth) return hideHoverZoom();
     const bounds = view.getBoundingClientRect();
     const pointerX = point.clientX - bounds.left;
     const pointerY = point.clientY - bounds.top;
@@ -91,43 +87,27 @@ function addPhotoZoom(gallery, photo, zoomSource) {
     const left = (view.clientWidth - width) / 2;
     const top = (view.clientHeight - height) / 2;
     if (pointerX < left || pointerX > left + width || pointerY < top || pointerY > top + height) {
-      return hideLoupe();
+      return hideHoverZoom();
     }
 
     hover = point;
-    const source = loupeImage();
+    const source = hoverImage();
     const nativeScale = Math.min(source.naturalWidth / width, source.naturalHeight / height);
     const magnification = Math.max(1.65, Math.min(scale, nativeScale));
-    const size = Math.min(300, Math.max(166, Math.min(innerWidth, innerHeight) * 0.32),
-      view.clientWidth - 16, view.clientHeight - 16);
-    const radius = (size - 4) / 2;
-    const gap = 16;
-    let lensLeft = Math.max(8, Math.min(pointerX - size / 2, view.clientWidth - size - 8));
-    let docked = false;
-    if (view.clientWidth - (left + width) >= size + gap * 2) {
-      lensLeft = left + width + gap;
-      docked = true;
-    } else if (left >= size + gap * 2) {
-      lensLeft = left - size - gap;
-      docked = true;
-    }
-    const lensTop = Math.max(8, Math.min(pointerY - size / 2, view.clientHeight - size - 8));
     const src = source.currentSrc || source.src;
-    if (loupe.dataset.src !== src) {
-      loupe.dataset.src = src;
-      loupe.style.backgroundImage = 'url(' + JSON.stringify(src) + ')';
+    if (preview.dataset.src !== src) {
+      preview.dataset.src = src;
+      preview.style.backgroundImage = 'url(' + JSON.stringify(src) + ')';
     }
-    loupe.style.width = size + 'px';
-    loupe.style.left = lensLeft + 'px';
-    loupe.style.top = lensTop + 'px';
-    loupe.style.backgroundSize = (width * magnification) + 'px ' + (height * magnification) + 'px';
-    loupe.style.backgroundPosition = (radius - (pointerX - left) * magnification) + 'px ' +
-      (radius - (pointerY - top) * magnification) + 'px';
-    marker.style.left = pointerX + 'px';
-    marker.style.top = pointerY + 'px';
-    marker.hidden = !docked;
-    loupe.hidden = false;
-    view.classList.add('has-loupe');
+    preview.style.left = left + 'px';
+    preview.style.top = top + 'px';
+    preview.style.width = width + 'px';
+    preview.style.height = height + 'px';
+    preview.style.backgroundSize = (width * magnification) + 'px ' + (height * magnification) + 'px';
+    preview.style.backgroundPosition = ((pointerX - left) * (1 - magnification)) + 'px ' +
+      ((pointerY - top) * (1 - magnification)) + 'px';
+    preview.hidden = false;
+    view.classList.add('has-hover-zoom');
   }
 
   function pan(nextX, nextY) {
@@ -140,7 +120,7 @@ function addPhotoZoom(gallery, photo, zoomSource) {
   }
 
   function setZoom(active) {
-    hideLoupe();
+    hideHoverZoom();
     if (drag && view.hasPointerCapture(drag.id)) view.releasePointerCapture(drag.id);
     drag = null;
     zoomed = active;
@@ -173,10 +153,10 @@ function addPhotoZoom(gallery, photo, zoomSource) {
     if (drag?.id === event.pointerId) {
       pan(event.clientX - drag.x, event.clientY - drag.y);
     } else if (event.pointerType === 'mouse' || (event.pointerType === 'pen' && event.buttons === 0)) {
-      showLoupe({ clientX: event.clientX, clientY: event.clientY });
+      showHoverZoom({ clientX: event.clientX, clientY: event.clientY });
     }
   };
-  view.onpointerleave = hideLoupe;
+  view.onpointerleave = hideHoverZoom;
   view.onlostpointercapture = event => {
     if (drag?.id === event.pointerId) drag = null;
   };
