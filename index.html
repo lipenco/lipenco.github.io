@@ -286,10 +286,9 @@ function openWork(work, initial = 0) {
   const metadata = el('div', null, 'detail-meta');
   if (medium) metadata.append(el('p', medium));
   if (work.dimensions) metadata.append(el('p', work.dimensions));
+  metadata.append(el('p', 'Shipping from Valencia, Spain'));
 
-  content.replaceChildren(heading);
-  if (metadata.childElementCount) content.append(metadata);
-  content.append(slides.element);
+  content.replaceChildren(heading, metadata, slides.element);
   if (work.description) content.append(el('p', work.description));
   content.append(el('p', work.placeholder ? 'Sample entry · replace before publication'
     : work.available ? 'Available · price on request' : 'Not currently listed for sale', 'status'));
