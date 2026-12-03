@@ -14,7 +14,9 @@ window.STUDIO = {
       {src:"assets/painting-04-4895.webp",zoomSrc:"assets/painting-04-4895-zoom.webp?v=1dcb689a0b",alt:"Untitled IV detail with vermilion and teal fields and silvery marks"},
       {src:"assets/painting-04-4894.webp",zoomSrc:"assets/painting-04-4894-zoom.webp?v=50fdb8bce5",alt:"Untitled IV detail with soft coral pink and dark teal"}
     ],description:"",selected:true,available:true,placeholder:false},
-    {id:"painting-01",title:"Untitled I",price:1700,shippingIncludedIn:"Europe",year:"",medium:"Oil on board and plexiglass",dimensions:"50 × 70 cm (19.7 × 27.6 in)",image:"assets/painting-01.webp",details:[],description:"",selected:true,available:true,placeholder:false},
+    {id:"painting-01",title:"Untitled I",price:1700,shippingIncludedIn:"Europe",year:"",medium:"Oil on board and plexiglass",dimensions:"50 × 70 cm (19.7 × 27.6 in)",image:"assets/painting-01.webp",details:[
+      {src:"assets/painting-01-detail.webp",zoomSrc:"assets/painting-01-detail-zoom.webp?v=3057373817",alt:"Detail of Untitled I with sage green, ochre, and coral forms under a translucent, bubble-speckled surface"}
+    ],description:"",selected:true,available:true,placeholder:false},
     {id:"painting-02",title:"Untitled II",price:1700,shippingIncludedIn:"Europe",year:"",medium:"Oil on board and plexiglass",dimensions:"50 × 70 cm (19.7 × 27.6 in)",image:"assets/painting-02.webp",details:[],description:"",selected:true,available:true,placeholder:false},
     {id:"painting-03",title:"Untitled III",price:1700,shippingIncludedIn:"Europe",year:"",medium:"Oil on board and plexiglass",dimensions:"50 × 70 cm (19.7 × 27.6 in)",image:"assets/painting-03.webp",details:[],description:"",selected:true,available:true,placeholder:false},
   ]
